@@ -38,4 +38,18 @@ function save(){let d={texts:[...document.querySelectorAll('[data-edit]')].map(e
 function load(){try{let d=JSON.parse(localStorage.getItem('ziad-nada-love-page-v2'));if(!d)return;document.querySelectorAll('[data-edit]').forEach((e,i)=>{if(d.texts[i]!==undefined)e.innerHTML=d.texts[i]});document.querySelectorAll('[data-photo]').forEach((e,i)=>{if(d.photos[i]){let im=document.createElement('img');im.src=d.photos[i];e.innerHTML='';e.appendChild(im)}})}catch(e){}}
 saveBtn.onclick=()=>{save();setEditing(false)};load();document.getElementById('secretHeart').onclick=()=>{let b=document.getElementById('secretMsg');b.classList.toggle('show');document.getElementById('secretHeart').textContent=b.classList.contains('show')?'♡':'♥';if(b.classList.contains('show'))b.scrollIntoView({behavior:'smooth',block:'center'})};
 setInterval(()=>{let h=document.createElement('div');h.className='float-heart';h.textContent=['♡','♥','❀'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),15000)},1800);
-</script><div class="float-heart" style="left: 38.8794vw; font-size: 18.5725px; animation-duration: 9.95017s;">♥</div><div class="float-heart" style="left: 16.8637vw; font-size: 23.5386px; animation-duration: 8.5646s;">♡</div><div class="float-heart" style="left: 47.4587vw; font-size: 15.9329px; animation-duration: 11.8271s;">♥</div><div class="float-heart" style="left: 82.0702vw; font-size: 26.9308px; animation-duration: 12.1246s;">♥</div><div class="float-heart" style="left: 87.4491vw; font-size: 32.4563px; animation-duration: 8.24023s;">♡</div><div class="float-heart" style="left: 52.1182vw; font-size: 19.4032px; animation-duration: 13.9966s;">♡</div><div class="float-heart" style="left: 75.6251vw; font-size: 20.6521px; animation-duration: 12.5484s;">♡</div><div class="float-heart" style="left: 74.3019vw; font-size: 21.3415px; animation-duration: 10.7061s;">♡</div></body></html>
+</script><div class="float-heart" style="left: 38.8794vw; font-size: 18.5725px; animation-duration: 9.95017s;">♥</div><div class="float-heart" style="left: 16.8637vw; font-size: 23.5386px; animation-duration: 8.5646s;">♡</div><div class="float-heart" style="left: 47.4587vw; font-size: 15.9329px; animation-duration: 11.8271s;">♥</div><div class="float-heart" style="left: 82.0702vw; font-size: 26.9308px; animation-duration: 12.1246s;">♥</div><div class="float-heart" style="left: 87.4491vw; font-size: 32.4563px; animation-duration: 8.24023s;">♡</div><div class="float-heart" style="left: 52.1182vw; font-size: 19.4032px; animation-duration: 13.9966s;">♡</div><div class="float-heart" style="left: 75.6251vw; font-size: 20.6521px; animation-duration: 12.5484s;">♡</div><div class="float-heart" style="left: 74.3019vw; font-size: 21.3415px; animation-duration: 10.7061s;">♡</div>
+<script>
+const heart = document.getElementById('secretHeart');
+const msg = document.getElementById('secretMsg');
+
+if (heart && msg) {
+  heart.addEventListener('click', () => {
+    const isHidden = getComputedStyle(msg).display === 'none';
+    msg.style.display = isHidden ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
